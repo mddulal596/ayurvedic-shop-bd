@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আপনার কার্ট | Ayurvedic Healthy BD</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-light bg-white shadow-sm mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-success" href="index.html">🌿 AYURVEDIC BD</a>
+        <a href="index.html" class="btn btn-outline-success btn-sm">আরো কিনুন</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h2 class="mb-4 text-success">শপিং কার্ট</h2>
+    <div class="row">
+        <div class="col-lg-8">
+            <div id="cart-items-container" class="bg-white p-3 rounded shadow-sm">
+                </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="bg-white p-4 rounded shadow-sm">
+                <h4>অর্ডার সামারি</h4>
+                <hr>
+                <div class="d-flex justify-content-between mb-2">
+                    <span>সাবটোটাল:</span>
+                    <span id="subtotal">৳ 0</span>
+                </div>
+                <div class="d-flex justify-content-between mb-3">
+                    <span>ডেলিভারি চার্জ:</span>
+                    <span>৳ ৬০</span>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between fw-bold fs-5 mb-4">
+                    <span>সর্বমোট:</span>
+                    <span id="grand-total" class="text-success">৳ 0</span>
+                </div>
+                <a href="checkout.html" class="btn btn-success w-100 py-2 fw-bold rounded-pill">চেকআউট করুন</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    function renderCart() {
+        const container = document.getElementById('cart-items-container');
+        if (cart.length === 0) {
+            container.innerHTML = "<p class='text-center py-5'>আপনার কার্ট খালি!</p>";
+            return;
+        }
+
+        let total = 0;
+        container.innerHTML = cart.map((item, index) => {
+            total += item.price;
+            return `
+                <div class="d-flex align-items-center justify-content-between border-bottom py-3">
+                    <div class="d-flex align-items-center">
+                        <img src="${item.img}" width="60" class="rounded me-3">
+                        <div>
+                            <h6 class="mb-0">${item.name}</h6>
+                            <small class="text-muted">৳ ${item.price}</small>
+                        </div>
+                    </div>
+                    <button onclick="removeFromCart(${index})" class="btn btn-sm btn-danger"><i class="fa fa-trash"></i> মুছে ফেলুন</button>
+                </div>
+            `;
+        }).join('');
+
+        document.getElementById('subtotal').innerText = `৳ ${total}`;
+        document.getElementById('grand-total').innerText = `৳ ${total + 60}`;
+    }
+
+    function removeFromCart(index) {
+        cart.splice(index, 1);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        renderCart();
+    }
+
+    window.onload = renderCart;
+</script>
+<script src="https://kit.fontawesome.com/a076d05399.js"></script>
+</body>
+</html>

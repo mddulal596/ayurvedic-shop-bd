@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <title>প্রোডাক্ট ডিটেইলস | Ayurvedic Healthy BD</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar navbar-light bg-white shadow-sm mb-5">
+    <div class="container"><a class="navbar-brand fw-bold text-success" href="index.html">🌿 AYURVEDIC BD</a></div>
+</nav>
+
+<div class="container">
+    <div class="row align-items-center">
+        <div class="col-md-6 text-center">
+            <img id="p-img" src="https://via.placeholder.com/400" class="img-fluid rounded shadow" alt="">
+        </div>
+        <div class="col-md-6">
+            <h1 id="p-name" class="fw-bold text-success">প্রোডাক্টের নাম</h1>
+            <h3 id="p-price" class="text-danger mb-3">৳ 00</h3>
+            <p id="p-desc" class="lead text-muted">প্রোডাক্টের বিস্তারিত বর্ণনা এখানে থাকবে।</p>
+            <div class="d-flex gap-3 mt-4">
+                <button onclick="addToCartDirect()" class="btn btn-outline-success btn-lg px-4 rounded-pill">কার্টে যুক্ত করুন</button>
+                <a href="checkout.html" class="btn btn-success btn-lg px-4 rounded-pill">এখনই কিনুন</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // URL থেকে ডাটা নিয়ে পেজে দেখানো (সিম্পল ডেমো লজিক)
+    const urlParams = new URLSearchParams(window.location.search);
+    document.getElementById('p-name').innerText = urlParams.get('name') || "আয়ুর্বেদিক পণ্য";
+    document.getElementById('p-price').innerText = "৳ " + (urlParams.get('price') || "00");
+</script>
+</body>
+</html>

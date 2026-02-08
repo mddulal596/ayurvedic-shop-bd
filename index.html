@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayurvedic Healthy BD | প্রাকৃতিক সুস্বাস্থ্য</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .sticky-buttons {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            display: flex;
+            gap: 20px;
+        }
+        .btn-whatsapp, .btn-call {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .btn-whatsapp { background: #25d366; }
+        .btn-call { background: #2d5a27; }
+
+        /* স্লাইডশো ডিজাইন */
+        .carousel-item {
+            height: 220px; /* মোবাইলের জন্য উপযুক্ত হাইট */
+            background-color: #eee;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .carousel-caption {
+            background: rgba(0,0,0,0.5);
+            border-radius: 10px;
+            padding: 10px;
+            bottom: 10%;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-success" href="index.html">🌿 AYURVEDIC BD</a>
+        <div class="d-flex align-items-center">
+            <a class="nav-link position-relative me-3" href="cart.html">
+                <i class="fa fa-shopping-cart fs-4"></i>
+                <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="hero bg-success text-white text-center py-5" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=1200&q=80'); background-size: cover;">
+    <div class="container py-5">
+        <h1 class="display-4 fw-bold">১০০% প্রাকৃতিক আয়ুর্বেদিক পণ্য</h1>
+        <p class="lead">সুস্থ থাকুন প্রকৃতির সাথে।</p>
+        <a href="#products" class="btn btn-warning btn-lg rounded-pill fw-bold">কেনাকাটা শুরু করুন</a>
+    </div>
+</div>
+
+<div class="container my-5" id="products">
+    <h2 class="text-center mb-4 fw-bold text-success">আমাদের পণ্যসমূহ</h2>
+
+    <div id="offerCarousel" class="carousel slide mb-5 shadow-sm" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://images.unsplash.com/photo-1584043720379-3577ad7384e1?w=800" alt="Special Offer 1">
+                <div class="carousel-caption">
+                    <h6>ধামাকা অফার! 🍯</h6>
+                    <p class="small">১ কেজি মধুতে বিশেষ ছাড়।</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://images.unsplash.com/photo-1615485290382-441e4d0c9cb5?w=800" alt="Special Offer 2">
+                <div class="carousel-caption">
+                    <h6>সারা দেশে ডেলিভারি 🚚</h6>
+                    <p class="small">১০০০ টাকার অর্ডারে চার্জ ফ্রি!</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#offerCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#offerCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+    <div class="row g-4" id="product-display"></div>
+</div>
+
+<div class="sticky-buttons">
+    <a href="https://wa.me/8801917044596" class="btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+    <a href="tel:01917044596" class="btn-call"><i class="fa fa-phone"></i></a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
